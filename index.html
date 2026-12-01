@@ -5,247 +5,371 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vinoth | Full Stack Developer</title>
-  <link rel="icon" href="icon.png" type="image/x-icon">
+  <title>Vinoth D | Cloud &amp; DevOps Engineer</title>
+  <link rel="icon" href="icon.png" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
+  <!-- Mobile Top Bar -->
+  <header class="mobile-topbar">
+    <a href="index.html" class="mobile-brand">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>vinoth@dev:~/about</span>
+    </a>
+    <button type="button" class="mobile-menu-btn" data-nav-toggle aria-label="Open navigation menu" aria-expanded="false">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </header>
 
-  <main>
-    <div id="imageModal" class="modal">
-            <span class="close-btn">&times;</span>
-            <img class="modal-content" id="modalImage" src="" alt="Profile Image">
-        </div>
-        
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" data-drawer-backdrop></div>
+  <aside class="mobile-drawer" data-mobile-drawer aria-label="Mobile Navigation">
+    <div class="mobile-drawer-header">
+      <span class="mobile-drawer-title">$ cd ~/portfolio</span>
+      <button type="button" class="mobile-drawer-close" data-drawer-close aria-label="Close navigation menu">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="index.html" class="mobile-drawer-link active">
+        <span>01. About</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="resume.html" class="mobile-drawer-link">
+        <span>02. Resume</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="portfolio.html" class="mobile-drawer-link">
+        <span>03. Portfolio</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="contact.html" class="mobile-drawer-link">
+        <span>04. Contact</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <a href="Vinoth_Resume.pdf" download="Vinoth_Resume" class="btn-terminal btn-primary download-btn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Download Resume</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Profile Image Zoom Modal -->
+  <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-label="Profile photo preview">
+    <button type="button" class="close-btn" aria-label="Close modal">&times;</button>
+    <img class="modal-content" id="modalImage" src="" alt="Vinoth D">
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <main class="app-shell">
+    <!-- Persistent Developer Profile Sidebar -->
     <aside class="sidebar" data-sidebar>
+      <div class="sidebar-top-bar">
+        <span class="availability-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          ONLINE
+        </span>
+        <span class="terminal-id">v2.0 // DEV</span>
+      </div>
 
       <div class="sidebar-info">
-
         <figure class="avatar-box">
-    <img src="my_img2.png" alt="Vinoth D" width="80" data-profile-img>
-</figure>
+          <img src="my_img2.png" alt="Vinoth D" width="112" height="112" data-profile-img>
+        </figure>
 
         <div class="info-content">
           <h1 class="name" title="Vinoth D">VINOTH D</h1>
-          <h5 class="name1">B.E.-Computer Science & Design</h5>
-          <p class="title">UI/UX & Full Stack Developer</p>
+          <h2 class="name1">B.E. Computer Science &amp; Design</h2>
+          <p class="role-badge">Cloud &amp; DevOps Engineer</p>
         </div>
       </div>
 
+      <button type="button" class="info_more-btn" data-sidebar-btn aria-expanded="false">
+        <span>Show Contacts</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+
       <div class="sidebar-info_more">
+        <div class="separator"></div>
 
         <ul class="contacts-list">
-
           <li class="contact-item">
-
             <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             </div>
-
             <div class="contact-info">
               <p class="contact-title">Email</p>
-
               <a href="mailto:vinoth.cd22@bitsathy.ac.in" class="contact-link">vinoth.cd22@bitsathy.ac.in</a>
               <a href="mailto:vinothduraiyan@gmail.com" class="contact-link">vinothduraiyan@gmail.com</a>
             </div>
-
           </li>
 
           <li class="contact-item">
-
             <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
             </div>
-
             <div class="contact-info">
               <p class="contact-title">Phone</p>
-
               <a href="tel:+919123596063" class="contact-link">+91 9123596063</a>
             </div>
-
           </li>
 
           <li class="contact-item">
-
             <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             </div>
-
             <div class="contact-info">
               <p class="contact-title">DOB</p>
-
               <time datetime="2003-06-12">June 12, 2003</time>
             </div>
-
           </li>
 
           <li class="contact-item">
-
             <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </div>
-
             <div class="contact-info">
               <p class="contact-title">Location</p>
-
-              <address>12,vasantham royal Gradan 3, Nasiyanur, Erode, India</address>
+              <address>12, Vasantham Royal Garden 3, Nasiyanur, Erode, India</address>
             </div>
-
           </li>
-
         </ul>
 
         <div class="separator"></div>
 
+        <a href="Vinoth_Resume.pdf" download="Vinoth_Resume" class="btn-terminal btn-primary download-btn">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download Resume</span>
+        </a>
+
+        <div class="separator"></div>
+
         <ul class="social-list">
-
-          <li class="social-item">
-            <a href="https://www.linkedin.com/in/vinothduraiyan/" class="social-link">
-              <ion-icon name="logo-linkedin"></ion-icon>
+          <li>
+            <a href="https://www.linkedin.com/in/vinothduraiyan/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+              <svg class="icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
             </a>
           </li>
-
-          <li class="social-item">
-            <a href="https://github.com/VinothBit" class="social-link">
-              <ion-icon name="logo-github"></ion-icon>
+          <li>
+            <a href="https://github.com/VinothBit" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+              <svg class="icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
             </a>
           </li>
-
-          <li class="social-item">
-            <a href="https://leetcode.com/u/VINOTH_DURAIYAN/" class="social-link">
-              <img src="https://simpleicons.org/icons/leetcode.svg" alt="Leetcode icon" style="width: 24px; height: 24px; fill: currentColor;">
+          <li>
+            <a href="https://leetcode.com/u/VINOTH_DURAIYAN/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LeetCode">
+              <svg class="icon-fill" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
+              </svg>
             </a>
           </li>
-
-          <li class="social-item">
-            <a href="https://codeforces.com/profile/vinothduraiyan" class="social-link">
-<img src="https://cdn.simpleicons.org/codeforces/white" alt="Codeforces icon" style="width: 24px; height: 24px;">            </a>
+          <li>
+            <a href="https://codeforces.com/profile/vinothduraiyan" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Codeforces">
+              <svg class="icon-fill" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.5 7.5A1.5 1.5 0 0 1 6 9v10.5A1.5 1.5 0 0 1 4.5 21h-3A1.5 1.5 0 0 1 0 19.5V9a1.5 1.5 0 0 1 1.5-1.5zm9-4.5A1.5 1.5 0 0 1 15 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5v-15A1.5 1.5 0 0 1 10.5 3zm9 7.5A1.5 1.5 0 0 1 24 12v7.5a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5V12a1.5 1.5 0 0 1 1.5-1.5z"/>
+              </svg>
+            </a>
           </li>
         </ul>
       </div>
     </aside>
 
+    <!-- Main Terminal Workspace -->
     <div class="main-content">
-      <nav class="navbar">
-        <ul class="navbar-list">
-          <li class="navbar-item">
-            <a href="index.html" class="navbar-link active">About</a>
-          </li>
-          <li class="navbar-item">
-            <a href="resume.html" class="navbar-link">Resume</a>
-          </li>
-          <li class="navbar-item">
-            <a href="portfolio.html" class="navbar-link">Portfolio</a>
-          </li>
-          <li class="navbar-item">
-            <a href="contact.html" class="navbar-link">Contact</a>
-          </li>
-        </ul>
-      </nav>
+      <div class="window-header">
+        <div class="window-controls">
+          <div class="window-dots" aria-hidden="true">
+            <span class="window-dot red"></span>
+            <span class="window-dot yellow"></span>
+            <span class="window-dot green"></span>
+          </div>
+          <div class="window-path">~/portfolio/<span>about.md</span></div>
+        </div>
 
-      <article class="about active" data-page="about">
-        <header>
-          <h2 class="h2 article-title">About me</h2>
+        <nav class="navbar" aria-label="Primary Navigation">
+          <ul class="navbar-list">
+            <li><a href="index.html" class="navbar-link active">About</a></li>
+            <li><a href="resume.html" class="navbar-link">Resume</a></li>
+            <li><a href="portfolio.html" class="navbar-link">Portfolio</a></li>
+            <li><a href="contact.html" class="navbar-link">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <article class="page-body" data-page="about">
+        <header class="article-header" data-reveal>
+          <div>
+            <p class="cmd-prompt">whoami --verbose<span class="cursor-blink" aria-hidden="true"></span></p>
+            <h2 class="article-title">About Me</h2>
+          </div>
+          <a href="portfolio.html" class="btn-terminal btn-outline">
+            <span>View Projects</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
         </header>
-        <section class="about-text">
-          <p>
-            To launch a successful career as a Software Engineer, utilizing my programming skills and passion for
-            technology to develop innovative software solutions and collaborate with a dynamic team in a progressive
-            organization.
-          </p>
+
+        <section class="about-terminal-card" data-reveal>
+          <div class="about-text">
+            <p>
+              To launch a successful career as a Software Engineer, utilizing my programming skills and passion for
+              technology to develop innovative software solutions and collaborate with a dynamic team in a progressive
+              organization.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a href="resume.html" class="btn-terminal btn-primary">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Explore Resume</span>
+            </a>
+            <a href="contact.html" class="btn-terminal btn-outline">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Get in Touch</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="specs-grid" aria-label="Quick Profile Highlights" data-reveal>
+          <div class="spec-card">
+            <p class="spec-label">Degree</p>
+            <p class="spec-value">B.E. CSD (2022–2026)</p>
+          </div>
+          <div class="spec-card">
+            <p class="spec-label">Areas of Interest</p>
+            <p class="spec-value">Networking, Cloud, UI/UX</p>
+          </div>
+          <div class="spec-card">
+            <p class="spec-label">Technical Skills</p>
+            <p class="spec-value">Python, SQL, Linux</p>
+          </div>
+          <div class="spec-card">
+            <p class="spec-label">Location</p>
+            <p class="spec-value">Erode, Tamil Nadu</p>
+          </div>
         </section>
 
         <section class="service">
-          <h3 class="h3 service-title">Area of Interest</h3>
+          <h3 class="section-heading" data-reveal>
+            <span class="section-tag">01</span>
+            Areas of Interest
+          </h3>
           <ul class="service-list">
-            <li class="service-item">
+            <li class="service-item" data-reveal>
               <div class="service-icon-box">
-                <ion-icon name="color-palette-outline" style="font-size: 2.5rem;"></ion-icon>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
               </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">UI/UX</h4>
+                <div class="service-header-row">
+                  <h4 class="service-item-title">UI/UX Design</h4>
+                  <span class="service-index">[01]</span>
+                </div>
                 <p class="service-item-text">
                   The most modern and high-quality design made at a professional level.
                 </p>
               </div>
             </li>
-            <li class="service-item">
+
+            <li class="service-item" data-reveal>
               <div class="service-icon-box">
-                <ion-icon name="code-slash-outline" style="font-size: 2.5rem;"></ion-icon>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
               </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web development</h4>
+                <div class="service-header-row">
+                  <h4 class="service-item-title">Web Development</h4>
+                  <span class="service-index">[02]</span>
+                </div>
                 <p class="service-item-text">
                   High-quality development of sites at the professional level.
                 </p>
               </div>
             </li>
-            <li class="service-item">
+
+            <li class="service-item" data-reveal>
               <div class="service-icon-box">
-                <ion-icon name="code-slash-outline" style="font-size: 2.5rem;"></ion-icon>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
               </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Database Management</h4>
+                <div class="service-header-row">
+                  <h4 class="service-item-title">Database Management</h4>
+                  <span class="service-index">[03]</span>
+                </div>
                 <p class="service-item-text">
                   Designing, creating, and maintaining robust and efficient database systems.
                 </p>
               </div>
             </li>
-            <li class="service-item">
+
+            <li class="service-item" data-reveal>
               <div class="service-icon-box">
-                <ion-icon name="cube-outline" style="font-size: 2.5rem;"></ion-icon>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
               </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">3D Modeling</h4>
+                <div class="service-header-row">
+                  <h4 class="service-item-title">3D Modeling</h4>
+                  <span class="service-index">[04]</span>
+                </div>
                 <p class="service-item-text">
                   Professional 3D modeling for various applications.
                 </p>
               </div>
             </li>
-            <li class="service-item">
+
+            <li class="service-item" data-reveal>
               <div class="service-icon-box">
-                <ion-icon name="pencil-outline" style="font-size: 2.5rem;"></ion-icon>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
               </div>
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Video & Photo editing</h4>
+                <div class="service-header-row">
+                  <h4 class="service-item-title">Video &amp; Photo Editing</h4>
+                  <span class="service-index">[05]</span>
+                </div>
                 <p class="service-item-text">
-                  I make high-quality videos and photos for any category at a professional level.
+                  Creating high-quality videos and photos for any category at a professional level.
                 </p>
               </div>
             </li>
           </ul>
         </section>
 
-        <section class="testimonials">
-          <h3 class="h3 testimonials-title">Hobbies</h3>
-          <ul class="testimonials-list has-scrollbar">
-            <li class="testimonials-item">
-              <div class="content-card">
-                <ion-icon name="laptop-outline" style="font-size: 2.5rem; color: var(--orange-red);"></ion-icon>
-                <h4 class="h4 testimonials-item-title">Watching Tech videos</h4>
+        <section class="hobbies">
+          <h3 class="section-heading" data-reveal>
+            <span class="section-tag">02</span>
+            Hobbies &amp; Off-Clock
+          </h3>
+          <ul class="hobbies-list">
+            <li class="hobby-card" data-reveal>
+              <div class="hobby-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+              </div>
+              <div>
+                <h4 class="hobby-title">Watching Tech Videos</h4>
+                <p class="hobby-sub">// keeping up with dev &amp; hardware</p>
               </div>
             </li>
-            <li class="testimonials-item">
-              <div class="content-card">
-                <ion-icon name="film-outline" style="font-size: 2.5rem; color: var(--orange-red);"></ion-icon>
-                <h4 class="h4 testimonials-item-title">Video & Photo editing</h4>
+
+            <li class="hobby-card" data-reveal>
+              <div class="hobby-icon">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+              </div>
+              <div>
+                <h4 class="hobby-title">Video &amp; Photo Editing</h4>
+                <p class="hobby-sub">// visual storytelling &amp; post-production</p>
               </div>
             </li>
           </ul>
         </section>
       </article>
-
     </div>
   </main>
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
   <script src="./script.js"></script>
 </body>
+
 </html>
