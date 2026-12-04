@@ -249,29 +249,48 @@
           </div>
 
           <ul class="project-list">
-            <!-- Project 1: Drone Control Website -->
+            <!-- Project 1: Flight Ticket Booking Platform -->
             <li class="project-item active" data-filter-item data-category="web development, full stack" data-reveal>
               <div class="project-media">
-                <img src="Dron_img.png" alt="Drone Control Website interface preview" loading="lazy">
-                <span class="project-badge-overlay">Full Stack // Real-Time</span>
+                <div class="terminal-mockup" aria-label="Flight Ticket Booking Platform architecture preview">
+                  <div class="terminal-mockup-bar">
+                    <span>app.py — flysmart-web</span>
+                    <span>PORT: 5000</span>
+                  </div>
+                  <div class="terminal-mockup-code">
+                    <div><span class="code-key">@app.route</span>(<span class="code-str">"/api/flights/alerts"</span>)</div>
+                    <div><span class="code-key">def</span> <span class="code-val">track_fare_drop</span>(route, threshold):</div>
+                    <div>&nbsp;&nbsp;fare = mongo.db.flights.find_one(route)</div>
+                    <div>&nbsp;&nbsp;<span class="code-key">if</span> fare[<span class="code-str">"price"</span>] &lt;= threshold:</div>
+                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-val">notify_user</span>(route, fare)</div>
+                  </div>
+                  <div class="terminal-mockup-bar" style="border-bottom: none; border-top: 1px dashed var(--border-subtle); padding-top: 8px; padding-bottom: 0;">
+                    <span class="code-val">LIVE // flysmart-web.onrender.com</span>
+                    <span>DB: MongoDB</span>
+                  </div>
+                </div>
+                <span class="project-badge-overlay">Backend // Full Stack</span>
               </div>
               <div class="project-body">
-                <h3 class="project-title">Drone Control Website</h3>
+                <h3 class="project-title">Flight Ticket Booking Platform</h3>
                 <p class="project-desc">
-                  Real-time Autonomous Package Delivery Drone control dashboard integrating live telemetry over
-                  WebSockets, PHP backend services, and database persistence.
+                  Flight search, fare comparison, and booking platform featuring automated price alert notifications,
+                  secure authentication, and MongoDB-backed booking management.
                 </p>
                 <div class="tech-pills">
-                  <span class="tech-pill">HTML</span>
-                  <span class="tech-pill">CSS</span>
-                  <span class="tech-pill">JavaScript</span>
-                  <span class="tech-pill">PHP</span>
-                  <span class="tech-pill">WebSockets</span>
+                  <span class="tech-pill">Python</span>
+                  <span class="tech-pill">Flask</span>
+                  <span class="tech-pill">MongoDB</span>
+                  <span class="tech-pill">REST API</span>
                 </div>
                 <div class="project-actions">
-                  <a href="https://github.com/VinothBit/Drone-Control-Panel" target="_blank" rel="noopener noreferrer" class="project-link-btn live">
+                  <a href="https://flysmart-web.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-link-btn live">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    <span>Live Demo</span>
+                  </a>
+                  <a href="https://github.com/VinothBit" target="_blank" rel="noopener noreferrer" class="project-link-btn">
                     <svg class="icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
-                    <span>Source Code</span>
+                    <span>GitHub Profile</span>
                   </a>
                 </div>
               </div>
@@ -307,44 +326,29 @@
               </div>
             </li>
 
-            <!-- Project 3: Flight Ticket Booking Platform -->
-            <li class="project-item active" data-filter-item data-category="full stack" data-reveal>
+            <!-- Project 3: Drone Control Website -->
+            <li class="project-item active" data-filter-item data-category="web development, full stack" data-reveal>
               <div class="project-media">
-                <div class="terminal-mockup" aria-label="Flight Ticket Booking Platform architecture preview">
-                  <div class="terminal-mockup-bar">
-                    <span>app.py — flask-server</span>
-                    <span>PORT: 5000</span>
-                  </div>
-                  <div class="terminal-mockup-code">
-                    <div><span class="code-key">@app.route</span>(<span class="code-str">"/api/flights/alerts"</span>)</div>
-                    <div><span class="code-key">def</span> <span class="code-val">track_fare_drop</span>(route, threshold):</div>
-                    <div>&nbsp;&nbsp;fare = mongo.db.flights.find_one(route)</div>
-                    <div>&nbsp;&nbsp;<span class="code-key">if</span> fare[<span class="code-str">"price"</span>] &lt;= threshold:</div>
-                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-val">notify_user</span>(route, fare)</div>
-                  </div>
-                  <div class="terminal-mockup-bar" style="border-bottom: none; border-top: 1px dashed var(--border-subtle); padding-top: 8px; padding-bottom: 0;">
-                    <span class="code-val">STATUS: 200 OK</span>
-                    <span>DB: MongoDB</span>
-                  </div>
-                </div>
-                <span class="project-badge-overlay">Backend // Full Stack</span>
+                <img src="Dron_img.png" alt="Drone Control Website interface preview" loading="lazy">
+                <span class="project-badge-overlay">Full Stack // Real-Time</span>
               </div>
               <div class="project-body">
-                <h3 class="project-title">Flight Ticket Booking Platform</h3>
+                <h3 class="project-title">Drone Control Website</h3>
                 <p class="project-desc">
-                  Flight search, fare comparison, and booking platform featuring automated price alert notifications,
-                  secure authentication, and MongoDB-backed booking management.
+                  Real-time Autonomous Package Delivery Drone control dashboard integrating live telemetry over
+                  WebSockets, PHP backend services, and database persistence.
                 </p>
                 <div class="tech-pills">
-                  <span class="tech-pill">Python</span>
-                  <span class="tech-pill">Flask</span>
-                  <span class="tech-pill">MongoDB</span>
-                  <span class="tech-pill">REST API</span>
+                  <span class="tech-pill">HTML</span>
+                  <span class="tech-pill">CSS</span>
+                  <span class="tech-pill">JavaScript</span>
+                  <span class="tech-pill">PHP</span>
+                  <span class="tech-pill">WebSockets</span>
                 </div>
                 <div class="project-actions">
-                  <a href="https://github.com/VinothBit" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <a href="https://github.com/VinothBit/Drone-Control-Panel" target="_blank" rel="noopener noreferrer" class="project-link-btn live">
                     <svg class="icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
-                    <span>GitHub Profile</span>
+                    <span>Source Code</span>
                   </a>
                 </div>
               </div>
