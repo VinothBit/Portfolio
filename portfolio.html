@@ -251,24 +251,8 @@
           <ul class="project-list">
             <!-- Project 1: Flight Ticket Booking Platform -->
             <li class="project-item active" data-filter-item data-category="web development, full stack" data-reveal>
-              <div class="project-media">
-                <div class="terminal-mockup" aria-label="Flight Ticket Booking Platform architecture preview">
-                  <div class="terminal-mockup-bar">
-                    <span>app.py — flysmart-web</span>
-                    <span>PORT: 5000</span>
-                  </div>
-                  <div class="terminal-mockup-code">
-                    <div><span class="code-key">@app.route</span>(<span class="code-str">"/api/flights/alerts"</span>)</div>
-                    <div><span class="code-key">def</span> <span class="code-val">track_fare_drop</span>(route, threshold):</div>
-                    <div>&nbsp;&nbsp;fare = mongo.db.flights.find_one(route)</div>
-                    <div>&nbsp;&nbsp;<span class="code-key">if</span> fare[<span class="code-str">"price"</span>] &lt;= threshold:</div>
-                    <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-val">notify_user</span>(route, fare)</div>
-                  </div>
-                  <div class="terminal-mockup-bar" style="border-bottom: none; border-top: 1px dashed var(--border-subtle); padding-top: 8px; padding-bottom: 0;">
-                    <span class="code-val">LIVE // flysmart-web.onrender.com</span>
-                    <span>DB: MongoDB</span>
-                  </div>
-                </div>
+              <div class="project-media" style="background: #070e1f;">
+                <img src="Flight_img.jpg" alt="FlySmart Flight Ticket Booking Platform preview" loading="lazy" style="object-fit: contain;">
                 <span class="project-badge-overlay">Backend // Full Stack</span>
               </div>
               <div class="project-body">
