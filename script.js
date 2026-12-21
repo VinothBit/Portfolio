@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ========================================================================
-     CONTACT FORM VALIDATION & MAILTO FALLBACK
+     CONTACT FORM VALIDATION & LIVE EMAIL SUBMISSION (FORMSUBMIT)
      ======================================================================== */
   const form = document.querySelector('[data-form]');
   const formInputs = document.querySelectorAll('[data-form-input]');
@@ -186,6 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const formStatus = document.querySelector('[data-form-status]');
 
   if (form && formBtn) {
+    const formBtnText = formBtn.querySelector('span');
     const syncValidity = () => {
       if (form.checkValidity()) {
         formBtn.removeAttribute('disabled');
@@ -198,24 +199,67 @@ document.addEventListener('DOMContentLoaded', () => {
       input.addEventListener('input', syncValidity);
     });
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!form.checkValidity()) return;
+
+      const honey = form.querySelector('[name="_honey"]')?.value;
+      if (honey) return;
 
       const name = form.querySelector('[name="fullname"]')?.value.trim() || 'Visitor';
       const email = form.querySelector('[name="email"]')?.value.trim() || '';
       const message = form.querySelector('[name="message"]')?.value.trim() || '';
 
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-      window.location.href = `mailto:vinothduraiyan@gmail.com?subject=${subject}&body=${body}`;
-
+      formBtn.setAttribute('disabled', '');
+      if (formBtnText) formBtnText.textContent = 'Sending...';
       if (formStatus) {
-        formStatus.textContent = '> Draft opened in your email client. Thanks for reaching out!';
+        formStatus.style.color = 'var(--accent-secondary)';
+        formStatus.textContent = '> Sending message...';
       }
-      showToast('Opening email client...');
-      form.reset();
-      syncValidity();
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/vinothduraiyan@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _subject: `Portfolio Inquiry from ${name}`,
+            _replyto: email,
+            _template: 'table',
+          }),
+        });
+
+        const result = await response.json();
+        const ok = response.ok && (result.success === true || result.success === 'true');
+
+        if (!ok) {
+          throw new Error(result.message || 'Unable to send message right now.');
+        }
+
+        if (formStatus) {
+          formStatus.style.color = 'var(--accent-primary)';
+          formStatus.textContent = '> Message sent! Check your inbox or wait for a reply.';
+        }
+        showToast('Message sent successfully!');
+        form.reset();
+      } catch (err) {
+        if (formStatus) {
+          formStatus.style.color = 'var(--accent-rose)';
+          formStatus.textContent =
+            window.location.protocol === 'file:'
+              ? '> Live email delivery works on the hosted https:// site (not file://).'
+              : `> ${err.message || 'Failed to send. Please email vinothduraiyan@gmail.com directly.'}`;
+        }
+        showToast('Failed to send message');
+      } finally {
+        if (formBtnText) formBtnText.textContent = 'Send Message';
+        syncValidity();
+      }
     });
   }
 
